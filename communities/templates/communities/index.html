@@ -1,13 +1,13 @@
+{% extends 'base.html' %}
 {% load static %}
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Reddit Communities</title>
+
+{% block title %}Reddit - Communities{% endblock %}
+
+{% block extra_css %}
     <link rel="stylesheet" href="{% static 'communities/css/style.css' %}">
-</head>
-<body>
+{% endblock %}
+
+{% block content %}
     <header class="hero">
         <p class="eyebrow">DISCOVER</p>
         <h1>Communities That Match Your Curiosity</h1>
@@ -102,5 +102,4 @@
             </div>
         </aside>
     </main>
-</body>
-</html>
+{% endblock %}

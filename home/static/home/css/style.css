@@ -22,78 +22,6 @@ body {
 	line-height: 1.45;
 }
 
-.topbar {
-	position: sticky;
-	top: 0;
-	z-index: 30;
-	display: grid;
-	grid-template-columns: 220px 1fr auto;
-	gap: 0.9rem;
-	align-items: center;
-	padding: 0.75rem 1.1rem;
-	border-bottom: 1px solid var(--border);
-	background: rgba(255, 255, 255, 0.95);
-	backdrop-filter: blur(8px);
-}
-
-.topbar-left {
-	display: flex;
-	align-items: center;
-	gap: 0.6rem;
-	font-weight: 800;
-}
-
-.logo-badge {
-	width: 34px;
-	height: 34px;
-	border-radius: 50%;
-	display: grid;
-	place-items: center;
-	background: var(--brand);
-	color: #fff;
-	font-weight: 900;
-}
-
-.brand {
-	font-size: 1.25rem;
-	letter-spacing: 0.3px;
-}
-
-.search-wrap input {
-	width: 100%;
-	padding: 0.7rem 0.9rem;
-	border: 1px solid var(--border);
-	border-radius: 999px;
-	background: #f8fafc;
-	font-size: 0.95rem;
-	outline: none;
-}
-
-.search-wrap input:focus {
-	border-color: var(--accent);
-	background: #fff;
-}
-
-.topbar-right {
-	display: flex;
-	align-items: center;
-	gap: 0.5rem;
-}
-
-.user-pill {
-	padding: 0.4rem 0.7rem;
-	border-radius: 999px;
-	background: var(--pill-bg);
-	color: #0d3f66;
-	font-size: 0.82rem;
-	font-weight: 700;
-}
-
-.user-pill.offline {
-	background: #f0f2f4;
-	color: #5f6670;
-}
-
 .btn {
 	border-radius: 999px;
 	border: 1px solid transparent;
@@ -101,12 +29,6 @@ body {
 	font-size: 0.86rem;
 	font-weight: 700;
 	cursor: pointer;
-}
-
-.btn-outline {
-	background: #fff;
-	color: var(--accent);
-	border-color: var(--accent);
 }
 
 .btn-primary {
@@ -305,15 +227,6 @@ body {
 }
 
 @media (max-width: 840px) {
-	.topbar {
-		grid-template-columns: 1fr;
-		gap: 0.7rem;
-	}
-
-	.topbar-right {
-		flex-wrap: wrap;
-	}
-
 	.page-grid {
 		grid-template-columns: 1fr;
 	}
