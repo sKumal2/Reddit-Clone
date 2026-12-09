@@ -11,10 +11,10 @@ A Django project containing the `home` and `communities` applications.
    source .venv/bin/activate
    ```
 
-2. Install Django:
+2. Install dependencies:
 
    ```bash
-   pip install django
+   pip install -r requirements.txt
    ```
 
 3. Apply migrations:

@@ -1,0 +1,30 @@
+{% with current=request.resolver_match.url_name %}
+<header class="site-nav">
+    <a class="nav-brand" href="{% url 'home' %}">
+        <span class="nav-logo">R</span>
+        <span class="nav-brand-text">Reddit</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Main">
+        <a href="{% url 'home' %}"
+           class="nav-link{% if current == 'home' %} is-active{% endif %}">Home</a>
+        <a href="{% url 'communities' %}"
+           class="nav-link{% if current == 'communities' or current == 'community_detail' %} is-active{% endif %}">Communities</a>
+    </nav>
+
+    {# Search does nothing yet: wire this to a search view in Phase 5. #}
+    <form class="nav-search" role="search" action="#" method="get">
+        <input type="search" name="q" placeholder="Search Reddit" aria-label="Search Reddit">
+    </form>
+
+    <div class="nav-actions">
+        {% if request.user.is_authenticated %}
+            <span class="nav-user">u/{{ request.user.username }}</span>
+        {% else %}
+            {# Point these at the real login/signup URLs in Phase 2. #}
+            <a class="nav-btn nav-btn-outline" href="#">Log in</a>
+            <a class="nav-btn nav-btn-primary" href="#">Sign up</a>
+        {% endif %}
+    </div>
+</header>
+{% endwith %}
