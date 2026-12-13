@@ -1,19 +1,17 @@
 {% extends 'communities/base_community.html' %}
 
 {% block community_content %}
-{% if posts %}
 <main class="community-feed">
     {% for post in posts %}
     <article class="community-post">
-        <p class="post-meta">Posted by u/{{ post.author }} • {{ post.time }}</p>
+        <p class="post-meta">Posted by u/{{ post.author }} • {{ post.created_at|timesince }} ago</p>
         <h2>{{ post.title }}</h2>
-        <p>{{ post.body }}</p>
-        <div class="post-stats">
-            <span>{{ post.upvotes }} upvotes</span>
-            <span>{{ post.comments }} comments</span>
-        </div>
+        <p>{{ post.content }}</p>
+    </article>
+    {% empty %}
+    <article class="community-post">
+        <p>No posts yet.</p>
     </article>
     {% endfor %}
 </main>
-{% endif %}
 {% endblock %}

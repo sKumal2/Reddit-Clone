@@ -1,7 +1,7 @@
 {% extends 'base.html' %}
 {% load static %}
 
-{% block title %}{{ community_name }} - Reddit{% endblock %}
+{% block title %}r/{{ community.name }} - Reddit{% endblock %}
 
 {% block extra_css %}
     <link rel="stylesheet" href="{% static 'communities/css/style.css' %}">
@@ -10,8 +10,8 @@
 {% block content %}
     <header class="hero">
         <p class="eyebrow">COMMUNITY</p>
-        <h1>{{ community_name }}</h1>
-        <p class="subtext">Slug: {{ slug }}</p>
+        <h1>r/{{ community.name }}</h1>
+        <p class="subtext">Slug: {{ community.slug }}</p>
         <div class="hero-actions">
             <a class="btn btn-primary" href="{% url 'communities' %}">All Communities</a>
             <a class="btn btn-ghost" href="{% url 'home' %}">Back To Home</a>
