@@ -4,7 +4,8 @@ from communities.models import Community
 
 
 def communities(request):
-    return render(request, 'communities/index.html')
+    communities = Community.objects.all().order_by('name')
+    return render(request, 'communities/index.html', {'communities': communities})
 
 
 def community_detail(request, slug):

@@ -20,71 +20,21 @@
 
     <main id="communities-list" class="layout">
         <section class="cards">
+            {% for community in communities %}
             <article class="community-card">
-                <div class="tag">Technology</div>
-                <h2>r/django</h2>
-                <p>Build, scale, and troubleshoot Django projects with practical examples.</p>
+                <h2><a href="{% url 'community_detail' community.slug %}">r/{{ community.name }}</a></h2>
+                <p>{{ community.description|default:"No description yet." }}</p>
                 <div class="stats">
-                    <span>1.3M members</span>
-                    <span>1.8k online</span>
+                    <span>{{ community.posts.count }} post{{ community.posts.count|pluralize }}</span>
+                    <span>Created {{ community.created_at|date:"M j, Y" }}</span>
                 </div>
                 <button class="join">Join</button>
             </article>
-
+            {% empty %}
             <article class="community-card">
-                <div class="tag">Programming</div>
-                <h2>r/learnprogramming</h2>
-                <p>Beginner-friendly help, project advice, and learning roadmaps.</p>
-                <div class="stats">
-                    <span>4.8M members</span>
-                    <span>6.2k online</span>
-                </div>
-                <button class="join">Join</button>
+                <p>No communities yet.</p>
             </article>
-
-            <article class="community-card">
-                <div class="tag">Business</div>
-                <h2>r/startups</h2>
-                <p>Founders sharing launch stories, GTM experiments, and hard lessons.</p>
-                <div class="stats">
-                    <span>1.1M members</span>
-                    <span>950 online</span>
-                </div>
-                <button class="join">Join</button>
-            </article>
-
-            <article class="community-card">
-                <div class="tag">Frontend</div>
-                <h2>r/webdev</h2>
-                <p>Modern frontend architecture, tooling discussions, and design critiques.</p>
-                <div class="stats">
-                    <span>2.2M members</span>
-                    <span>2.4k online</span>
-                </div>
-                <button class="join">Join</button>
-            </article>
-
-            <article class="community-card">
-                <div class="tag">AI</div>
-                <h2>r/MachineLearning</h2>
-                <p>Research drops, model insights, and thoughtful ML engineering threads.</p>
-                <div class="stats">
-                    <span>3.2M members</span>
-                    <span>3.7k online</span>
-                </div>
-                <button class="join">Join</button>
-            </article>
-
-            <article class="community-card">
-                <div class="tag">Design</div>
-                <h2>r/userexperience</h2>
-                <p>Product UX breakdowns, usability advice, and portfolio feedback.</p>
-                <div class="stats">
-                    <span>620k members</span>
-                    <span>530 online</span>
-                </div>
-                <button class="join">Join</button>
-            </article>
+            {% endfor %}
         </section>
 
         <aside class="sidebar">
