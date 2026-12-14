@@ -1,4 +1,4 @@
-# Django Server
+# Reddit Clone 
 
 A Django project containing the `home` and `communities` applications.
 
