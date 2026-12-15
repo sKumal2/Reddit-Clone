@@ -122,6 +122,17 @@
 	white-space: nowrap;
 }
 
+/* The logout button sits in a form: make it look like the link buttons. */
+.nav-logout-form {
+	margin: 0;
+}
+
+button.nav-btn {
+	font-family: inherit;
+	line-height: inherit;
+	cursor: pointer;
+}
+
 .nav-btn-outline {
 	color: var(--nav-accent);
 	border-color: var(--nav-accent);

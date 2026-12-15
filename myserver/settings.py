@@ -41,6 +41,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'home',
     'communities',
+    'accounts',
 ]
 
 MIDDLEWARE = [
@@ -73,6 +74,10 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'myserver.wsgi.application'
 
+#LOGIN 
+# https://docs.djangoproject.com/en/stable/ref/settings/#login-redirect-url
+LOGIN_REDIRECT_URL = 'home'
+LOGOUT_REDIRECT_URL = '/accounts/login/'
 
 # Database
 # https://docs.djangoproject.com/en/4.2/ref/settings/#databases

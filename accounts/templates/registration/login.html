@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Log in - Reddit{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'accounts/css/auth.css' %}">
+{% endblock %}
+
+{% block content %}
+<main class="auth-page">
+    <section class="auth-card">
+        <h1>Log in</h1>
+        <p class="auth-subtext">Welcome back. Pick up where you left off.</p>
+
+        {% if form.non_field_errors %}
+            <div class="auth-error">
+                {% for error in form.non_field_errors %}
+                    <p>{{ error }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <form method="post" action="{% url 'login' %}" class="auth-form">
+            {% csrf_token %}
+
+            <label for="{{ form.username.id_for_label }}">Username</label>
+            {{ form.username }}
+
+            <label for="{{ form.password.id_for_label }}">Password</label>
+            {{ form.password }}
+
+            {# Sends the user back to the page they came from after logging in. #}
+            <input type="hidden" name="next" value="{{ next }}">
+
+            <button type="submit" class="auth-submit">Log in</button>
+        </form>
+
+        {# Point this at the real signup URL once the signup view exists. #}
+        <p class="auth-switch">New to Reddit? <a href="#">Sign up</a></p>
+    </section>
+</main>
+{% endblock %}
