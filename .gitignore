@@ -16,3 +16,6 @@ media/
 .DS_Store
 
 PLAN.txt
+
+# Claude Code notes (local only)
+CLAUDE.md

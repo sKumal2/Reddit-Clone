@@ -20,9 +20,14 @@
     <div class="nav-actions">
         {% if request.user.is_authenticated %}
             <span class="nav-user">u/{{ request.user.username }}</span>
+            {# Logout must be a POST form: Django 5+ rejects logout over GET. #}
+            <form class="nav-logout-form" method="post" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button type="submit" class="nav-btn nav-btn-outline">Log out</button>
+            </form>
         {% else %}
-            {# Point these at the real login/signup URLs in Phase 2. #}
-            <a class="nav-btn nav-btn-outline" href="#">Log in</a>
+            <a class="nav-btn nav-btn-outline" href="{% url 'login' %}">Log in</a>
+            {# Point this at the signup URL once the signup view exists. #}
             <a class="nav-btn nav-btn-primary" href="#">Sign up</a>
         {% endif %}
     </div>
