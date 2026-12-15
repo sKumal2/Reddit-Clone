@@ -1,0 +1,121 @@
+:root {
+	--bg-a: #fdf6ec;
+	--bg-b: #eef4ff;
+	--surface: #ffffff;
+	--text: #1b1e25;
+	--muted: #5f6674;
+	--line: #dde3ef;
+	--primary: #ff5a1f;
+	--primary-ink: #ffffff;
+	--accent: #0f5eea;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+	font-family: "Trebuchet MS", "Avenir Next", "Segoe UI", sans-serif;
+	color: var(--text);
+	background:
+		radial-gradient(circle at 15% 10%, rgba(255, 140, 67, 0.2), transparent 40%),
+		radial-gradient(circle at 90% 20%, rgba(15, 94, 234, 0.15), transparent 32%),
+		linear-gradient(160deg, var(--bg-a) 0%, var(--bg-b) 100%);
+	min-height: 100vh;
+	line-height: 1.45;
+}
+
+.auth-page {
+	display: flex;
+	justify-content: center;
+	padding: 3rem 1rem;
+}
+
+.auth-card {
+	width: 100%;
+	max-width: 400px;
+	background: var(--surface);
+	border: 1px solid var(--line);
+	border-radius: 16px;
+	padding: 1.6rem;
+	box-shadow: 0 8px 24px rgba(18, 34, 57, 0.08);
+}
+
+.auth-card h1 {
+	margin: 0 0 0.3rem;
+	font-size: 1.6rem;
+}
+
+.auth-subtext {
+	margin: 0 0 1.2rem;
+	color: var(--muted);
+	font-size: 0.95rem;
+}
+
+.auth-error {
+	background: #fff1ee;
+	border: 1px solid #ffc9b8;
+	color: #b3261e;
+	border-radius: 10px;
+	padding: 0.6rem 0.8rem;
+	margin-bottom: 1rem;
+	font-size: 0.9rem;
+}
+
+.auth-error p {
+	margin: 0;
+}
+
+.auth-form {
+	display: grid;
+	gap: 0.4rem;
+}
+
+.auth-form label {
+	font-weight: 700;
+	font-size: 0.88rem;
+	margin-top: 0.4rem;
+}
+
+.auth-form input[type="text"],
+.auth-form input[type="password"] {
+	width: 100%;
+	padding: 0.65rem 0.8rem;
+	border: 1px solid var(--line);
+	border-radius: 10px;
+	font: inherit;
+}
+
+.auth-form input:focus {
+	outline: 2px solid var(--accent);
+	outline-offset: 1px;
+}
+
+.auth-submit {
+	margin-top: 1rem;
+	padding: 0.7rem 1rem;
+	border: none;
+	border-radius: 999px;
+	background: var(--primary);
+	color: var(--primary-ink);
+	font: inherit;
+	font-weight: 800;
+	cursor: pointer;
+}
+
+.auth-submit:hover {
+	filter: brightness(0.95);
+}
+
+.auth-switch {
+	margin: 1.2rem 0 0;
+	text-align: center;
+	color: var(--muted);
+	font-size: 0.9rem;
+}
+
+.auth-switch a {
+	color: var(--accent);
+	font-weight: 700;
+}
