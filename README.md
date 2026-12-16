@@ -1,9 +1,4 @@
-<<<<<<< HEAD
-# Reddit Clone
-=======
-# Reddit Clone 
->>>>>>> origin/main
-
+## Reddit Clone
 A Reddit-style app built with Django and PostgreSQL. It has three apps:
 
 - `home`: the home page
