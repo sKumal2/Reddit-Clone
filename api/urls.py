@@ -1,0 +1,12 @@
+from django.urls import path
+
+from . import views
+
+# Every path here is served under /api/ (see myserver/urls.py).
+# Class-based views need .as_view(). Prefix names with "api-" so they don't
+# clash with the HTML pages' URL names (e.g. "communities").
+urlpatterns = [
+    path('communities/', views.CommunityListView.as_view(), name='api-community-list'),
+    # path('communities/<slug:slug>/posts/', views.CommunityPostListView.as_view(), name='api-community-posts'),
+    # path('posts/<int:pk>/', views.PostDetailView.as_view(), name='api-post-detail'),
+]
