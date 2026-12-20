@@ -42,6 +42,8 @@ INSTALLED_APPS = [
     'home',
     'communities',
     'accounts',
+    'rest_framework',
+    'api',
 ]
 
 MIDDLEWARE = [
