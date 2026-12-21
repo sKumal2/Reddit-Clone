@@ -7,6 +7,6 @@ from . import views
 # clash with the HTML pages' URL names (e.g. "communities").
 urlpatterns = [
     path('communities/', views.CommunityListView.as_view(), name='api-community-list'),
-    # path('communities/<slug:slug>/posts/', views.CommunityPostListView.as_view(), name='api-community-posts'),
-    # path('posts/<int:pk>/', views.PostDetailView.as_view(), name='api-post-detail'),
+    path('communities/<slug:slug>/posts/', views.CommunityPostListView.as_view(), name='api-community-posts'),
+    path('posts/<int:pk>/', views.PostDetailView.as_view(), name='api-post-detail'),
 ]

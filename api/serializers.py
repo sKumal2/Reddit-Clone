@@ -1,6 +1,6 @@
 from rest_framework import serializers
 
-from communities.models import Community
+from communities.models import Community, Post
 
 class CommunitySerializer(serializers.ModelSerializer):
     creator = serializers.StringRelatedField(read_only=True)
@@ -9,3 +9,12 @@ class CommunitySerializer(serializers.ModelSerializer):
         model = Community
         read_only_fields = ('id', 'creator', 'created_at', 'updated_at')
         fields = ['id', 'name', 'slug','description', 'creator', 'created_at', 'updated_at']
+
+class PostSerializer(serializers.ModelSerializer):
+    author = serializers.StringRelatedField(read_only=True)
+    community = serializers.SlugRelatedField(read_only=True, slug_field='slug')
+
+    class Meta:
+        model = Post
+        read_only_fields = ('id', 'author', 'community', 'created_at', 'updated_at')
+        fields = ['id', 'title', 'content', 'community', 'author', 'created_at', 'updated_at']
