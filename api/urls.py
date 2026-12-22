@@ -1,4 +1,5 @@
 from django.urls import path
+from rest_framework.authtoken.views import obtain_auth_token
 
 from . import views
 
@@ -9,4 +10,6 @@ urlpatterns = [
     path('communities/', views.CommunityListView.as_view(), name='api-community-list'),
     path('communities/<slug:slug>/posts/', views.CommunityPostListView.as_view(), name='api-community-posts'),
     path('posts/<int:pk>/', views.PostDetailView.as_view(), name='api-post-detail'),
+    path('auth/token/', obtain_auth_token, name='api-token-auth'),  # For obtaining auth tokens
+    path('auth/signup/', views.SignUpView.as_view(), name='api-signup'),  # For user registration
 ]
