@@ -1,7 +1,7 @@
 from rest_framework import generics
 
 from communities.models import Community, Post
-from .serializers import CommunitySerializer, PostSerializer
+from .serializers import CommunitySerializer, PostSerializer, SignUpSerializer
 
 class CommunityListView(generics.ListAPIView):
     queryset = Community.objects.all()
@@ -17,3 +17,9 @@ class CommunityPostListView(generics.ListAPIView):
     def get_queryset(self):
         slug = self.kwargs['slug']
         return Post.objects.filter(community__slug=slug).order_by('-created_at')
+
+class SignUpView(generics.CreateAPIView):
+    serializer_class = SignUpSerializer
+    permission_classes = []  # Allow anyone to sign up
+
+  

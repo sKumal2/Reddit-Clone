@@ -1,5 +1,5 @@
 from rest_framework import serializers
-
+from django.contrib.auth.models import User
 from communities.models import Community, Post
 
 class CommunitySerializer(serializers.ModelSerializer):
@@ -18,3 +18,16 @@ class PostSerializer(serializers.ModelSerializer):
         model = Post
         read_only_fields = ('id', 'author', 'community', 'created_at', 'updated_at')
         fields = ['id', 'title', 'content', 'community', 'author', 'created_at', 'updated_at']
+
+class SignUpSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = User
+        fields = ['id', 'username', 'password']
+        extra_kwargs = {'password': {'write_only': True, 'min_length': 8}}
+
+    def create(self, validated_data):
+        user = User.objects.create_user(
+            username=validated_data['username'],
+            password=validated_data['password']
+        )
+        return user
