@@ -12,4 +12,6 @@ urlpatterns = [
     path('posts/<int:pk>/', views.PostDetailView.as_view(), name='api-post-detail'),
     path('auth/token/', obtain_auth_token, name='api-token-auth'),  # For obtaining auth tokens
     path('auth/signup/', views.SignUpView.as_view(), name='api-signup'),  # For user registration
+    # Uncomment once PostCommentListView exists in views.py:
+    path('posts/<int:pk>/comments/', views.PostCommentListView.as_view(), name='api-post-comments'),
 ]
