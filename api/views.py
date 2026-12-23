@@ -1,7 +1,10 @@
-from rest_framework import generics
+from django.shortcuts import get_object_or_404
+from rest_framework import generics, status
+from rest_framework.views import APIView
+from rest_framework.response import Response
 
-from communities.models import Community, Post
-from .serializers import CommunitySerializer, PostSerializer, SignUpSerializer
+from communities.models import Community, Post, Comment, Vote
+from .serializers import CommunitySerializer, PostSerializer, SignUpSerializer, CommentSerializer, VoteSerializer
 
 class CommunityListView(generics.ListAPIView):
     queryset = Community.objects.all()
@@ -11,15 +14,50 @@ class PostDetailView(generics.RetrieveAPIView):
     queryset = Post.objects.all()
     serializer_class = PostSerializer
 
-class CommunityPostListView(generics.ListAPIView):
+class CommunityPostListView(generics.ListCreateAPIView):
     serializer_class = PostSerializer
 
     def get_queryset(self):
         slug = self.kwargs['slug']
         return Post.objects.filter(community__slug=slug).order_by('-created_at')
 
+    def perform_create(self, serializer):
+        slug = self.kwargs['slug']
+        author = self.request.user
+        community = get_object_or_404(Community, slug=slug)
+        serializer.save(community=community, author=author)
+
 class SignUpView(generics.CreateAPIView):
     serializer_class = SignUpSerializer
     permission_classes = []  # Allow anyone to sign up
 
-  
+class PostCommentListView(generics.ListCreateAPIView):
+    serializer_class = CommentSerializer
+
+    def get_queryset(self):
+        post_id = self.kwargs['pk']
+        return Comment.objects.filter(post__id=post_id).order_by('created_at')
+
+    def perform_create(self, serializer):
+        post_id = self.kwargs['pk']
+        author = self.request.user
+        post = get_object_or_404(Post, id=post_id)
+        serializer.save(post=post, author=author)
+
+class VoteView(APIView):
+    def post(self, request, pk):
+        post = get_object_or_404(Post, id=pk)
+
+        serializer = VoteSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        value = serializer.validated_data['value']
+
+        vote, created = Vote.objects.update_or_create(
+            post=post,
+            user=request.user,
+            defaults={'value': value}
+        )
+
+        code = status.HTTP_201_CREATED if created else status.HTTP_200_OK
+
+        return Response({'post': post.id, 'value': vote.value, 'created': created}, status=code)
