@@ -1,8 +1,10 @@
 from django.shortcuts import get_object_or_404
-from rest_framework import generics
+from rest_framework import generics, status
+from rest_framework.views import APIView
+from rest_framework.response import Response
 
-from communities.models import Community, Post, Comment, Community, Post
-from .serializers import CommunitySerializer, PostSerializer, SignUpSerializer, CommentSerializer
+from communities.models import Community, Post, Comment, Vote
+from .serializers import CommunitySerializer, PostSerializer, SignUpSerializer, CommentSerializer, VoteSerializer
 
 class CommunityListView(generics.ListAPIView):
     queryset = Community.objects.all()
@@ -41,3 +43,21 @@ class PostCommentListView(generics.ListCreateAPIView):
         author = self.request.user
         post = get_object_or_404(Post, id=post_id)
         serializer.save(post=post, author=author)
+
+class VoteView(APIView):
+    def post(self, request, pk):
+        post = get_object_or_404(Post, id=pk)
+
+        serializer = VoteSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        value = serializer.validated_data['value']
+
+        vote, created = Vote.objects.update_or_create(
+            post=post,
+            user=request.user,
+            defaults={'value': value}
+        )
+
+        code = status.HTTP_201_CREATED if created else status.HTTP_200_OK
+
+        return Response({'post': post.id, 'value': vote.value, 'created': created}, status=code)

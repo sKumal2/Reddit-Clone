@@ -1,6 +1,6 @@
 from rest_framework import serializers
 from django.contrib.auth.models import User
-from communities.models import Comment, Community, Post
+from communities.models import Comment, Community, Post, Vote
 
 class CommunitySerializer(serializers.ModelSerializer):
     creator = serializers.StringRelatedField(read_only=True)
@@ -40,3 +40,12 @@ class CommentSerializer(serializers.ModelSerializer):
         model = Comment
         read_only_fields = ('id', 'author', 'post', 'created_at', 'updated_at')
         fields = ['id', 'content', 'post', 'author', 'created_at', 'updated_at']
+
+class VoteSerializer(serializers.ModelSerializer):
+    user = serializers.StringRelatedField(read_only=True)
+    post = serializers.PrimaryKeyRelatedField(read_only=True)
+    
+    class Meta:
+        model = Vote
+        read_only_fields = ('id', 'user', 'post', 'created_at')
+        fields = ['id', 'value', 'post', 'user', 'created_at']
