@@ -3,7 +3,7 @@ from rest_framework import generics, status
 from rest_framework.views import APIView
 from rest_framework.response import Response
 
-from communities.models import Community, Post, Comment, Vote
+from communities.models import Community, Post, Comment, Vote, Membership
 from .serializers import CommunitySerializer, PostSerializer, SignUpSerializer, CommentSerializer, VoteSerializer
 
 class CommunityListView(generics.ListAPIView):
@@ -61,3 +61,16 @@ class VoteView(APIView):
         code = status.HTTP_201_CREATED if created else status.HTTP_200_OK
 
         return Response({'post': post.id, 'value': vote.value, 'created': created}, status=code)
+
+class MembershipView(APIView):
+    def post(self, request, slug):
+        community = get_object_or_404(Community, slug=slug)
+        membership, created = community.memberships.get_or_create(user=request.user)
+        code = status.HTTP_201_CREATED if created else status.HTTP_200_OK
+
+        return Response({'community': community.slug, 'member':True}, status=code)
+
+    def delete(self, request, slug):
+        community = get_object_or_404(Community, slug=slug)
+        Membership.objects.filter(user=request.user, community=community).delete()
+        return Response(status=status.HTTP_204_NO_CONTENT)

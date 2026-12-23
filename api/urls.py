@@ -14,4 +14,5 @@ urlpatterns = [
     path('auth/signup/', views.SignUpView.as_view(), name='api-signup'),  # For user registration
     path('posts/<int:pk>/comments/', views.PostCommentListView.as_view(), name='api-post-comments'),
     path('posts/<int:pk>/votes/', views.VoteView.as_view(), name='api-post-votes'),
+    path('communities/<slug:slug>/membership/', views.MembershipView.as_view(), name='api-community-membership'),
 ]
