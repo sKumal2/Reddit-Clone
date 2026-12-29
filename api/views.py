@@ -2,13 +2,10 @@ from django.shortcuts import get_object_or_404
 from rest_framework import generics, status
 from rest_framework.views import APIView
 from rest_framework.response import Response
+from django.db import transaction
 
 from communities.models import Community, Post, Comment, Vote, Membership
 from .serializers import CommunitySerializer, PostSerializer, SignUpSerializer, CommentSerializer, VoteSerializer
-
-class CommunityListView(generics.ListAPIView):
-    queryset = Community.objects.all()
-    serializer_class = CommunitySerializer
 
 class PostDetailView(generics.RetrieveAPIView):
     queryset = Post.objects.all()
@@ -74,3 +71,12 @@ class MembershipView(APIView):
         community = get_object_or_404(Community, slug=slug)
         Membership.objects.filter(user=request.user, community=community).delete()
         return Response(status=status.HTTP_204_NO_CONTENT)
+
+class CommunityListView(generics.ListCreateAPIView):       # was ListAPIView → now GET + POST
+    queryset = Community.objects.all()
+    serializer_class = CommunitySerializer
+
+    def perform_create(self, serializer):
+        with transaction.atomic():                          # both rows are saved, or neither
+            community = serializer.save(creator=self.request.user)   # save() returns the new object
+            community.memberships.create(user=self.request.user)     # creator auto-joins
