@@ -49,3 +49,4 @@ class VoteSerializer(serializers.ModelSerializer):
         model = Vote
         read_only_fields = ('id', 'user', 'post', 'created_at')
         fields = ['id', 'value', 'post', 'user', 'created_at']
+

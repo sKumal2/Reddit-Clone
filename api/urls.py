@@ -15,4 +15,6 @@ urlpatterns = [
     path('posts/<int:pk>/comments/', views.PostCommentListView.as_view(), name='api-post-comments'),
     path('posts/<int:pk>/votes/', views.VoteView.as_view(), name='api-post-votes'),
     path('communities/<slug:slug>/membership/', views.MembershipView.as_view(), name='api-community-membership'),
+    path('feed/new/', views.NewsFeedView.as_view(), name='api-feed-new'),  # User feed endpoint
+    path('feed/home/', views.HomeFeedView.as_view(), name='api-feed-home'),  # Home feed endpoint
 ]
