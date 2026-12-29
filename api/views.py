@@ -3,6 +3,7 @@ from rest_framework import generics, status
 from rest_framework.views import APIView
 from rest_framework.response import Response
 from django.db import transaction
+from rest_framework.permissions import IsAuthenticated
 
 from communities.models import Community, Post, Comment, Vote, Membership
 from .serializers import CommunitySerializer, PostSerializer, SignUpSerializer, CommentSerializer, VoteSerializer
@@ -80,3 +81,23 @@ class CommunityListView(generics.ListCreateAPIView):       # was ListAPIView →
         with transaction.atomic():                          # both rows are saved, or neither
             community = serializer.save(creator=self.request.user)   # save() returns the new object
             community.memberships.create(user=self.request.user)     # creator auto-joins
+
+# class UserProfileView(generics.ListAPIView):
+#     serializer_class = PostSerializer  # Placeholder, replace with actual serializer for user profile
+#     date_joined = get_object_or_404(User, username=self.kwargs['username']).date_joined
+#     posts = Post.objects.filter(author__username=self.kwargs['username']).order_by('-created_at')
+
+#     def get_object(self):
+#         return self.request.user, date_joined, posts
+
+class HomeFeedView(generics.ListAPIView):
+    serializer_class = PostSerializer
+    permission_classes = [IsAuthenticated]  # Allow any authenticated user to access the feed
+
+    def get_queryset(self):
+        user = self.request.user
+        return Post.objects.filter(community__memberships__user=user).order_by('-created_at')
+
+class NewsFeedView(generics.ListAPIView):
+    queryset = Post.objects.order_by('-created_at')
+    serializer_class = PostSerializer
