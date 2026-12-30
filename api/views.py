@@ -4,9 +4,10 @@ from rest_framework.views import APIView
 from rest_framework.response import Response
 from django.db import transaction
 from rest_framework.permissions import IsAuthenticated
+from django.contrib.auth.models import User
 
 from communities.models import Community, Post, Comment, Vote, Membership
-from .serializers import CommunitySerializer, PostSerializer, SignUpSerializer, CommentSerializer, VoteSerializer
+from .serializers import CommunitySerializer, PostSerializer, SignUpSerializer, CommentSerializer, VoteSerializer, UserProfileSerializer
 
 class PostDetailView(generics.RetrieveAPIView):
     queryset = Post.objects.all()
@@ -82,13 +83,6 @@ class CommunityListView(generics.ListCreateAPIView):       # was ListAPIView →
             community = serializer.save(creator=self.request.user)   # save() returns the new object
             community.memberships.create(user=self.request.user)     # creator auto-joins
 
-# class UserProfileView(generics.ListAPIView):
-#     serializer_class = PostSerializer  # Placeholder, replace with actual serializer for user profile
-#     date_joined = get_object_or_404(User, username=self.kwargs['username']).date_joined
-#     posts = Post.objects.filter(author__username=self.kwargs['username']).order_by('-created_at')
-
-#     def get_object(self):
-#         return self.request.user, date_joined, posts
 
 class HomeFeedView(generics.ListAPIView):
     serializer_class = PostSerializer
@@ -101,3 +95,8 @@ class HomeFeedView(generics.ListAPIView):
 class NewsFeedView(generics.ListAPIView):
     queryset = Post.objects.order_by('-created_at')
     serializer_class = PostSerializer
+
+class UserProfileView(generics.RetrieveAPIView):
+    queryset = User.objects.all()
+    serializer_class = UserProfileSerializer
+    lookup_field = 'username'  # Use username for lookup instead of the default 'pk'
