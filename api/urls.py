@@ -17,4 +17,5 @@ urlpatterns = [
     path('communities/<slug:slug>/membership/', views.MembershipView.as_view(), name='api-community-membership'),
     path('feed/new/', views.NewsFeedView.as_view(), name='api-feed-new'),  # User feed endpoint
     path('feed/home/', views.HomeFeedView.as_view(), name='api-feed-home'),  # Home feed endpoint
+    path ('users/<str:username>/', views.UserProfileView.as_view(), name='api-user-profile'),  # User profile endpoint
 ]

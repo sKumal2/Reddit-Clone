@@ -50,3 +50,9 @@ class VoteSerializer(serializers.ModelSerializer):
         read_only_fields = ('id', 'user', 'post', 'created_at')
         fields = ['id', 'value', 'post', 'user', 'created_at']
 
+class UserProfileSerializer(serializers.ModelSerializer):
+    posts = PostSerializer(many=True, read_only=True)
+    
+    class Meta:
+        model = User
+        fields = ['username', 'date_joined', 'posts']  
